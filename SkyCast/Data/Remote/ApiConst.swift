@@ -9,5 +9,5 @@ import Foundation
 
 class ApiConst{
    static let baseUrl = "https://api.weatherapi.com/v1"
-   static let apiKey = "5a213b51a81f481cb49191010251003"
+   static let apiKey = "key=5a213b51a81f481cb49191010251003"
 }

@@ -11,9 +11,14 @@ import SwiftData
 @main
 struct SkyCastApp: App {
     
+    private let container = DIContainer.shared
+    private let viewModel: HomeViewModel
     
-    var network = Network()
-    var viewModel = HomeViewModel(network: network)
+    init() {
+        print("🚀 SkyCastApp initializing...")
+        viewModel = container.getHomeViewModel()
+        print("🚀 SkyCastApp initialized successfully")
+    }
     
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
@@ -30,7 +35,7 @@ struct SkyCastApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Home_Screen(viewModel: <#HomeViewModel#>)
+            HomeScreen(viewModel: viewModel)
         }
         .modelContainer(sharedModelContainer)
     }

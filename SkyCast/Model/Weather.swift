@@ -10,6 +10,7 @@ import Foundation
 struct WeatherResponse: Codable {
     let location: Location
     let current: CurrentWeather
+    let forecast: Forecast
 }
 
 struct Location: Codable {
@@ -28,12 +29,10 @@ struct Location: Codable {
         case lat
         case lon
         case tzId = "tz_id"
-        
     }
 }
 
 struct CurrentWeather: Codable {
-    
     let tempC: Double
     let tempF: Double
     let isDay: Int
@@ -80,7 +79,6 @@ struct CurrentWeather: Codable {
     let chanceOfSnow: Int
 
     enum CodingKeys: String, CodingKey {
-      
         case tempC = "temp_c"
         case tempF = "temp_f"
         case isDay = "is_day"
@@ -124,6 +122,65 @@ struct CurrentWeather: Codable {
         case chanceOfRain = "chance_of_rain"
 
         case willItSnow = "will_it_snow"
+        case chanceOfSnow = "chance_of_snow"
+    }
+}
+
+struct Forecast: Codable {
+    let forecastday: [ForecastDay]
+}
+
+struct ForecastDay: Codable {
+    let date: String
+    let dateEpoch: Int
+    let day: ForecastDaySummary
+    let hour: [HourlyForecast]
+
+    enum CodingKeys: String, CodingKey {
+        case date
+        case dateEpoch = "date_epoch"
+        case day
+        case hour
+    }
+}
+
+struct ForecastDaySummary: Codable {
+    let maxtempC: Double
+    let mintempC: Double
+    let avgtempC: Double
+    let condition: WeatherCondition
+
+    enum CodingKeys: String, CodingKey {
+        case maxtempC = "maxtemp_c"
+        case mintempC = "mintemp_c"
+        case avgtempC = "avgtemp_c"
+        case condition
+    }
+}
+
+struct HourlyForecast: Codable, Identifiable {
+    let id = UUID()
+    let time: String
+    let timeEpoch: Int
+    let tempC: Double
+    let condition: WeatherCondition
+    let windKph: Double
+    let humidity: Int
+    let pressureMb: Double
+    let visKm: Double
+    let chanceOfRain: Int
+    let chanceOfSnow: Int
+
+    enum CodingKeys: String, CodingKey {
+        case time
+        case timeEpoch = "time_epoch"
+        case tempC = "temp_c"
+        case condition
+        case windKph = "wind_kph"
+        case humidity
+        case pressureMb = "pressure_mb"
+        case visKm = "vis_km"
+        case chanceOfRain = "chance_of_rain"
         case chanceOfSnow = "chance_of_snow"
     }
 }
